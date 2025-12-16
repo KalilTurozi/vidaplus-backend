@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(150) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  senha_hash VARCHAR(255) NOT NULL,
+  perfil VARCHAR(20) NOT NULL,
+  criado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS pacientes (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(150) NOT NULL,
+  cpf VARCHAR(11) UNIQUE NOT NULL,
+  data_nascimento DATE,
+  telefone VARCHAR(20),
+  email VARCHAR(150),
+  ativo BOOLEAN DEFAULT TRUE,
+  criado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS consultas (
+  id SERIAL PRIMARY KEY,
+  paciente_id INT NOT NULL REFERENCES pacientes(id),
+  medico_id INT NOT NULL REFERENCES usuarios(id),
+  data_hora TIMESTAMP NOT NULL,
+  descricao TEXT,
+  criado_em TIMESTAMP DEFAULT NOW()
+);
